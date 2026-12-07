@@ -29,3 +29,53 @@ class ExpenseServices():
         self.storage.save_expenses(expenses=expenses)
         return new_expense
         
+    
+    def delete_expense(self):
+        expenses = self.storage.load_expenses()
+        self.view_expenses()
+        
+        try: 
+            choose_id = int(input("Write an id for deleting an expense"))
+            if choose_id <= 0:
+                raise ValueError("Id must be positive")
+        except ValueError:
+            print("Id must be a number")
+
+
+        for expense in expenses:
+            if expense["id"] == choose_id:
+                expenses.remove(expense)
+                print(f"Expense with id {expense["id"]} removed")
+                break
+        else:
+            print(f"Expense with this id is not exist")
+                
+
+        self.storage.save_expenses(expenses=expenses)
+        self.view_expenses()        
+        
+        
+    def view_expenses(self):
+        expenses = self.storage.load_expenses()
+        for expense in expenses:
+            print(expense)
+        
+        
+    def view_sum_of_expenses(self):
+        expenses = self.storage.load_expenses()
+        summary_of_expenses = 0
+        for expense in expenses:
+            summary_of_expenses += expense["amount"]
+        
+        print(summary_of_expenses)
+    
+    def view_sum_of_expenses_month(self, month):
+        if month > 12 or month <= 0:
+            raise ValueError("Month is incorrect")
+        
+        expenses = self.storage.load_expenses()
+        summary_of_expenses_month = 0
+        for expense in expenses:
+            if expense["date"].month == month:
+                summary_of_expenses_month += expense["amount"]
+        print(f"In {month} you spent {summary_of_expenses_month} $")
