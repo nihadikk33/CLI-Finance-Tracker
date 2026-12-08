@@ -78,4 +78,35 @@ class ExpenseServices():
         for expense in expenses:
             if expense["date"].month == month:
                 summary_of_expenses_month += expense["amount"]
-        print(f"In {month} you spent {summary_of_expenses_month} $")
+        print(f"In {month} yaou spent {summary_of_expenses_month} $")
+        
+        
+    def update_expense(self):
+        try:
+            expenses = self.storage.load_expenses()
+            self.view_expenses()
+            choose_id = int(input("Write an id of updating expense"))
+            new_description = input("Write a new description of your expense")
+            new_amount= int(input("Write a new amount"))
+            new_date = input("Write a new date (YYYY-MM-DD)")
+            
+            for index, expense in expenses:
+                if expense["id"] == choose_id:
+                    expense[index] = ExpenseModels(
+                        description=new_description,
+                        date=datetime.date.fromisoformat(new_date),
+                        amount=new_amount,
+                        id=choose_id
+                        print("Expense was updated")
+                        break
+                    ) 
+            else:
+                print("Expense was not found")
+                
+        except ValueError:
+            print("Wrong type of value in attributes")
+                                  
+                    
+        self.storage.save_expenses(expenses=expenses)
+
+            
